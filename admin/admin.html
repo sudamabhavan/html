@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sudhama Bhavan & Sri Mayapur Chandrodaya Guest House & Event Holder - Admin Panel</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #f4f4f4;
+      color: #333;
+    }
+
+    .admin-container {
+      display: grid;
+      grid-template-columns: 250px 1fr;
+      min-height: 100vh;
+    }
+
+    /* Sidebar Styles */
+    .sidebar {
+      background-color: #2E3944;
+      color: #D3D9D4;
+      padding: 20px;
+    }
+
+    .sidebar h1 {
+      font-size: 18px;
+      color: #fff;
+      margin-top: 0;
+      margin-bottom: 10px;
+      line-height: 1.4;
+      text-align: center;
+    }
+
+    .sidebar h2 {
+      margin-top: 20px;
+      margin-bottom: 20px;
+      color: #B0BEC5;
+      text-align: center;
+      font-size: 16px;
+      font-weight: normal;
+    }
+
+    .sidebar ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .sidebar li {
+      margin-bottom: 15px;
+    }
+
+    .sidebar a {
+      display: block;
+      color: #D3D9D4;
+      text-decoration: none;
+      padding: 10px;
+      border-radius: 5px;
+      transition: background-color 0.3s ease;
+    }
+
+    .sidebar a:hover {
+      background-color: #1A232E;
+    }
+
+    .sidebar .logout-btn {
+      margin-top: 30px;
+      background-color: #c62828;
+      color: #fff;
+      border: none;
+      padding: 10px 15px;
+      border-radius: 5px;
+      cursor: pointer;
+      width: 100%;
+      text-align: center;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .sidebar .logout-btn:hover {
+      background-color: #b71c1c;
+    }
+
+    /* Main Content Styles */
+    .main-content {
+      padding: 20px;
+    }
+
+    .main-content h1 {
+      color: #124E66;
+      margin-bottom: 10px;
+    }
+
+    .main-content h2 {
+      font-size: 16px;
+      font-weight: normal;
+      color: #666;
+      margin-top: 0;
+      margin-bottom: 30px;
+    }
+
+    /* Reused card styling */
+    .slider-management,
+    .booking-details,
+    .contact-messages {
+      background-color: #fff;
+      padding: 20px;
+      margin-bottom: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+
+    .slider-management h3,
+    .booking-details h3,
+    .contact-messages h3 {
+      color: #124E66;
+      margin-top: 0;
+      margin-bottom: 15px;
+    }
+
+    .slider-item {
+      border: 1px solid #ddd;
+      padding: 15px;
+      margin-bottom: 10px;
+      border-radius: 5px;
+      display: flex;
+      align-items: center;
+    }
+
+    .slider-item img {
+      max-width: 100px;
+      max-height: 70px;
+      margin-right: 15px;
+      border-radius: 4px;
+    }
+
+    .slider-controls button,
+    .add-slider-form button,
+    .booking-table button,
+    .message-item button {
+      background-color: #124E66;
+      color: #fff;
+      border: none;
+      padding: 8px 12px;
+      border-radius: 5px;
+      cursor: pointer;
+      margin-right: 10px;
+      transition: background-color 0.3s ease;
+    }
+
+    .slider-controls button:hover,
+    .add-slider-form button:hover,
+    .booking-table button:hover,
+    .message-item button:hover {
+      background-color: #0d364a;
+    }
+
+    .add-slider-form {
+      margin-top: 20px;
+      padding: 15px;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+      background-color: #f9f9f9;
+    }
+
+    .add-slider-form label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: bold;
+    }
+
+    .add-slider-form input[type="text"],
+    .add-slider-form input[type="file"] {
+      width: calc(100% - 12px);
+      padding: 8px;
+      margin-bottom: 10px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      box-sizing: border-box;
+    }
+
+    .booking-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .booking-table th,
+    .booking-table td {
+      border: 1px solid #ddd;
+      padding: 8px;
+      text-align: left;
+    }
+
+    .booking-table th {
+      background-color: #f0f0f0;
+    }
+
+    .message-item {
+      border: 1px solid #ddd;
+      padding: 15px;
+      margin-bottom: 10px;
+      border-radius: 5px;
+      background-color: #f9f9f9;
+    }
+
+    .message-item p {
+      margin: 5px 0;
+    }
+
+    .message-info {
+      font-size: 0.9em;
+      color: #777;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="admin-container">
+    <div class="sidebar">
+      <h1>Sri Mayapur Chandrodaya<br>Guest House & Event Holder</h1>
+      <h2>Admin Panel</h2>
+      <ul>
+        <li><a href="#dashboard">Dashboard</a></li>
+        <li><a href="#slider">Manage Slider</a></li>
+        <li><a href="#bookings">Booking Details</a></li>
+        <li><a href="#messages">Contact Messages</a></li>
+      </ul>
+      <a href="#" class="logout-btn">Logout</a>
+    </div>
+
+    <div class="main-content">
+      <h1 id="dashboard">Admin Dashboard</h1>
+      <h2>Welcome to the control panel of Sri Mayapur Chandrodaya Guest House & Event Holder</h2>
+
+      <section id="slider" class="slider-management">
+        <h3>Manage Website Slider</h3>
+        <div id="current-slider">
+          <!-- <div class="slider-item">
+            <img src="images/slider1.jpg" alt="Slider Image 1" />
+            <div class="slider-controls">
+              <button onclick="editSlider(1)">Edit</button>
+              <button onclick="deleteSlider(1)">Delete</button>
+            </div>
+          </div>
+          <div class="slider-item">
+            <img src="images/slider2.jpg" alt="Slider Image 2" />
+            <div class="slider-controls">
+              <button onclick="editSlider(2)">Edit</button>
+              <button onclick="deleteSlider(2)">Delete</button>
+            </div>
+          </div> -->
+        </div>
+
+        <h3>Add New Slider Image</h3>
+        <form class="add-slider-form">
+         
+          <input type="file" id="fileInput" />
+          <button onclick="uploadImage()">Upload</button>
+          <div id="preview"></div>
+        </form>
+
+
+
+
+      </section>
+
+
+      <section id="bookings" class="booking-details">
+        <h3>Booking Details</h3>
+        <table class="booking-table">
+          <thead>
+            <tr>
+              <th>Booking ID</th>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Phone</th>
+              <th>Room Type</th>
+              <th>Check-in</th>
+              <th>Check-out</th>
+              <th>Guests</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="booking-list">
+            <!-- Dynamic rows will appear here -->
+          </tbody>
+        </table>
+      </section>
+
+      <section id="messages" class="contact-messages">
+        <h3>Contact Messages</h3>
+        <div id="message-list">
+          <!-- Messages will be inserted here dynamically -->
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+
+    // make api fetch for mssg
+    async function fetchMessages() {
+      try {
+        const response = await fetch('https://backend-iota-snowy-68.vercel.app/api/contactFormGet');
+        const data = await response.json();
+        const messageList = document.getElementById('message-list');
+        messageList.innerHTML = ''; // Clear existing content
+        data.forEach(message => {
+          const messageItem = document.createElement('div');
+          messageItem.className = 'message-item';
+
+          messageItem.innerHTML = `
+          <p class="message-info">Name: ${message.Name}  </p>
+          <p class="message-info">Email: ${message.Email} </p>
+          <p>Message: ${message.Message}</p>
+          <button onclick="markAsRead('${message._id}')">Mark as Read</button>
+          <button onclick="deleteMessage('${message._id}')">Delete</button>
+        `;
+
+          messageList.appendChild(messageItem);
+        });
+      } catch (error) {
+        console.error('Error fetching messages:', error);
+      }
+    }
+    fetchMessages()
+
+
+    // make api fetch for  booking data
+
+     async function fetchBookings() {
+      try {
+        const response = await fetch('https://backend-iota-snowy-68.vercel.app/api/booksdata');
+        const bookings = await response.json();
+
+        const bookingList = document.getElementById('booking-list');
+        bookingList.innerHTML = ''; // Clear old data
+
+        bookings.forEach(booking => {
+          const row = document.createElement('tr');
+          const shortId = booking?._id.slice(0, 8);
+
+
+          row.innerHTML = `
+          <td>${shortId}</td>
+          <td>${booking.name}</td>
+          <td>${booking.email}</td>
+          <td>${booking.phone}</td>
+          <td>${booking.room}</td>
+          <td>${booking.checkIn}</td>
+          <td>${booking.checkOut}</td>
+          <td>${booking.guestHouse}</td>
+          <td>
+            <button onclick="deleteBooking('${booking._id}')">Delete</button>
+          </td>
+        `;
+
+          bookingList.appendChild(row);
+        });
+      } catch (error) {
+        console.error('Error fetching bookings:', error);
+      }
+    }
+
+    async function deleteMessage(bookingId) {
+      // Optional: Show details in a modal or alert
+      console.log('425',bookingId )
+      if (!confirm("Are you sure you want to delete this slider?")) return;
+      const res = await fetch(`https://backend-iota-snowy-68.vercel.app/api/deletecontactForm/${bookingId}`, {
+        method: "DELETE",
+      });
+      const data = await res.json();
+      if (data?.acknowledged) {
+        alert("Deleted successfully");
+        location?.reload(true);
+        deleteMessage()
+      } else {
+        alert("Delete failed: " + (data.message || "Unknown error"));
+      }
+    }
+
+    async function deleteBooking(bookingId) {
+      if (!confirm("Are you sure you want to delete this slider?")) return;
+      const res = await fetch(`https://backend-iota-snowy-68.vercel.app/api/deletebooksdata/${bookingId}`, {
+        method: "DELETE",
+      });
+      const data = await res.json();
+      if (data.acknowledged) {
+        alert("Deleted successfully");
+        location.reload(true);
+      } else {
+        alert("Delete failed: " + (data.message || "Unknown error"));
+      }
+    }
+    // Load bookings on page load
+    fetchBookings();
+
+  </script>
+  <script src="./admin.js"></script>
+</body>
+
+</html>

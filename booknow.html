@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Book Now - Sri Mayapur Chandrodaya Guest House</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      href="https://cdn.jsdelivr.net/npm/fullcalendar@3.2.0/dist/fullcalendar.min.css"
+      rel="stylesheet"
+    />
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/fullcalendar@3.2.0/dist/fullcalendar.min.js"></script>
+    <style>
+      /* Updated CSS with animations and guest house selection */
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        margin: 0;
+        padding: 0;
+        color: #d3d9d4; /* Light Gray for text */
+        background-color: #212a31; /* Dark Charcoal Background */
+        line-height: 1.6;
+        transition: background-color 0.3s ease, color 0.3s ease; /* Smooth transitions */
+      }
+
+      header {
+        background-color: #2e3944; /* Dark Blue-Gray Header */
+        padding: 1rem 0;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2); /* Subtle header shadow */
+        transition: background-color 0.3s ease;
+      }
+
+      nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      .logo {
+        font-size: 1.8rem;
+        font-weight: 600;
+        transition: transform 0.3s ease-in-out;
+      }
+
+      .logo:hover {
+        transform: scale(1.05);
+      }
+
+      nav ul {
+        list-style: none;
+        display: flex;
+      }
+
+      nav ul li {
+        margin-left: 20px;
+        opacity: 0.8;
+        transition: opacity 0.3s ease-in-out, transform 0.2s ease-in-out;
+      }
+
+      nav ul li:hover {
+        opacity: 1;
+        transform: translateY(-2px);
+      }
+
+      nav ul li a {
+        color: #d3d9d4;
+        text-decoration: none;
+        transition: color 0.3s ease;
+        padding-bottom: 5px;
+      }
+
+      nav ul li a:hover {
+        color: #748d92; /* Steel Blue-Gray Hover */
+      }
+
+      .booking-section {
+        max-width: 900px;
+        margin: 2rem auto;
+        padding: 20px;
+        background-color: #2e3944; /* Dark Blue-Gray Section Background */
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* Darker shadow */
+        border-radius: 8px;
+        opacity: 0;
+        transform: translateY(20px);
+        animation: fadeInSlideUp 0.5s ease-out forwards 0.2s;
+      }
+
+      @keyframes fadeInSlideUp {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .booking-section h2 {
+        text-align: center;
+        color: #d3d9d4;
+        margin-bottom: 20px;
+        animation: pulse 1s ease-in-out infinite alternate;
+      }
+
+      @keyframes pulse {
+        from {
+          transform: scale(1);
+        }
+        to {
+          transform: scale(1.05);
+        }
+      }
+
+      .calendar-container {
+        margin-bottom: 20px;
+        border: 1px solid #748d92; /* Steel Blue-Gray Border */
+        border-radius: 4px;
+        overflow: hidden; /* To contain FullCalendar */
+      }
+
+      #calendar {
+        background-color: #2e3944; /* Ensure calendar background matches */
+        color: #d3d9d4; /* Ensure calendar text is readable */
+      }
+      .fc-header-toolbar .fc-button {
+        color: #d3d9d4 !important;
+        border-color: #748d92 !important;
+        background-color: transparent !important;
+        transition: background-color 0.3s ease;
+      }
+      .fc-header-toolbar .fc-button:hover {
+        background-color: #445763 !important;
+      }
+      .fc-day-header {
+        color: #d3d9d4 !important;
+      }
+      .fc-day {
+        background-color: #212a31 !important;
+        border-color: #748d92 !important;
+        transition: background-color 0.3s ease;
+      }
+      .fc-day:hover {
+        background-color: #394856 !important;
+      }
+      .fc-today {
+        background-color: #394856 !important;
+      }
+      .fc-event {
+        background-color: #124e66 !important; /* Deep Teal for events */
+        border-color: #124e66 !important;
+        color: #d3d9d4 !important;
+        transition: opacity 0.3s ease-in-out;
+      }
+      .fc-event:hover {
+        opacity: 0.8;
+      }
+      .fc-event.booked {
+        background-color: #b80f0a !important; /* Dark Red for booked */
+        border-color: #b80f0a !important;
+      }
+
+      #booking-form {
+        padding: 20px;
+        border: 1px solid #748d92; /* Steel Blue-Gray Border */
+        border-radius: 4px;
+        background-color: #394856; /* Slightly lighter dark background for form */
+      }
+
+      #booking-form h3 {
+        margin-top: 0;
+        color: #d3d9d4;
+        margin-bottom: 15px;
+        text-align: center;
+      }
+
+      #booking-form label {
+        display: block;
+        margin-bottom: 5px;
+        font-weight: bold;
+        color: #d3d9d4;
+      }
+
+      #booking-form input[type="text"],
+      #booking-form input[type="email"],
+      #booking-form input[type="tel"],
+      #booking-form input[type="date"],
+      #booking-form select {
+        width: calc(100% - 12px);
+        padding: 8px;
+        margin-bottom: 15px;
+        border: 1px solid #748d92; /* Steel Blue-Gray Border */
+        border-radius: 4px;
+        background-color: #2e3944; /* Dark Blue-Gray Input Background */
+        color: #d3d9d4;
+        box-sizing: border-box;
+        transition: border-color 0.3s ease;
+      }
+
+      #booking-form input:focus,
+      #booking-form select:focus {
+        border-color: #124e66; /* Highlight on focus */
+        outline: none;
+      }
+
+      #booking-form button[type="submit"] {
+        background-color: #124e66; /* Deep Teal Button */
+        color: #d3d9d4;
+        padding: 10px 15px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 1em;
+        transition: background-color 0.3s ease, transform 0.2s ease-in-out;
+      }
+
+      #booking-form button[type="submit"]:hover {
+        background-color: #2e3944; /* Dark Blue-Gray Hover */
+        transform: scale(1.02);
+      }
+
+      footer {
+        background-color: #2e3944;
+        color: #d3d9d4;
+        text-align: center;
+        padding: 1rem 0;
+        box-shadow: 0 -2px 5px rgba(0, 0, 0, 0.2); /* Subtle footer shadow */
+        opacity: 0.7;
+        transition: opacity 0.3s ease-in-out;
+      }
+
+      footer:hover {
+        opacity: 1;
+      }
+
+      .social-icons {
+        margin-top: 10px;
+      }
+
+      .social-icons a {
+        display: inline-block;
+        margin: 0 10px;
+        opacity: 0.6;
+        transition: opacity 0.3s ease-in-out, transform 0.2s ease-in-out;
+      }
+
+      .social-icons a:hover {
+        opacity: 1;
+        transform: scale(1.1);
+      }
+    </style>
+  </head>
+
+  <body>
+    <header>
+      <nav>
+        <div class="logo">
+          Sudama Bhavan & Sri Mayapur Chandrodaya Guest House
+        </div>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="secondPage.html">Rooms</a></li>
+          <li><a href="gallary.html">Gallery</a></li>
+          <li><a href="contact.html">Contact</a></li>
+         <li><a href="GuestHousePolicy.html">Policy</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <section id="booking" class="booking-section">
+      <h2>Book Your Stay</h2>
+      <div class="calendar-container">
+        <div id="calendar"></div>
+      </div>
+
+      <form id="booking-form" action="https://formspree.io/f/mpwrqrzw" method="POST">
+
+        <h3>Booking Form</h3>
+
+        <label for="guest-house">Select Guest House</label>
+        <select id="guest-house" required>
+          <option value="">-- Select Guest House --</option>
+          <option value="Sudama">Sudama Bhavan</option>
+          <option value="chandrodaya">
+            Sri Mayapur Chandrodaya Guest House & Event Holder
+          </option>
+        </select>
+
+        <label for="name">Your Name</label>
+        <input type="text" id="name" placeholder="Your Name" required />
+
+        <label for="email">Your Email (Optional)</label>
+        <input type="email" id="email" placeholder="Your Email" />
+
+        <label for="phone">Your Phone Number</label>
+        <input type="tel" id="phone" placeholder="Your Phone Number" required />
+
+        <label for="room">Select Room Type</label>
+        <select id="room" required>
+          <option value="">-- Select Room --</option>
+          <option value="standard">Standard Room</option>
+          <option value="deluxe">Deluxe Suite</option>
+          <option value="family">Family Room</option>
+        </select>
+
+        <label for="check-in">Check-in Date</label>
+        <input type="date" id="check-in" required />
+
+        <label for="check-out">Check-out Date</label>
+        <input type="date" id="check-out" required />
+
+        <button type="submit">Book Now</button>
+      </form>
+    </section>
+
+   <footer>
+     <div>Email- sudhamabhavan@gmail.com</div>
+     <div>108chandrodaya@gmail.com</div>
+     <div>Contact Number-+91 89185-20700 / +91 7812-095121</div>
+     <p>
+       &copy; 2025 Sri Mayapur Chandrodaya Guest House & Event Holder. All
+       rights reserved.
+     </p>
+     <div>
+        <a href="privacy-policy.html" class="link">Privacy Policy</a> 
+        <a href="terms&conditions.html" class="link">Terms & Conditions</a>
+        <a href="GuestHousePolicy.html" class="link">Refund Policy</a>
+     </div>
+     <div class="social-icons">
+       <a href="https://www.facebook.com/profile.php?id=61558748700012" target="_blank">
+           <img src="images/5.png" alt="Facebook" style="width: 30px; height: 30px;"/>
+       </a>
+       <a href="https://instagram.com" target="_blank">
+         <img src="images/6.png" alt="Instagram" style="width: 30px; height: 30px;">
+       </a>
+     </div>
+   </footer>
+
+    <script>
+      $(document).ready(function () {
+        // Initialize the calendar with FullCalendar library
+        $("#calendar").fullCalendar({
+          header: {
+            left: "prev,next today",
+            center: "title",
+            right: "month,agendaWeek,agendaDay",
+          },
+          // Make the calendar interactive for date selection
+          selectable: true,
+          selectHelper: true,
+          select: function (start, end) {
+            // Set the selected dates to the check-in and check-out fields
+            $("#check-in").val(start.format("YYYY-MM-DD"));
+            $("#check-out").val(end.subtract(1, "days").format("YYYY-MM-DD")); // Adjust end date
+            // Unselect the dates on the calendar
+            $("#calendar").fullCalendar("unselect");
+          },
+          events: [
+            // Example events that represent unavailable dates (can be replaced with actual data)
+            {
+              title: "Booked",
+              start: "2025-03-28",
+              end: "2025-03-29",
+              className: "booked", // Add a class for custom styling
+              allDay: true, // Mark as all-day event for better visual representation
+            },
+            {
+              title: "Booked",
+              start: "2025-03-30",
+              end: "2025-03-31",
+              className: "booked",
+              allDay: true,
+            },
+            // Add more booked dates here
+            {
+              title: "Event",
+              start: "2025-04-20",
+              end: "2025-04-22",
+              allDay: true,
+            },
+          ],
+          // Prevent clicking on booked dates (optional)
+          dayClick: function (date, jsEvent, view) {
+            var isBooked = false;
+            $("#calendar").fullCalendar("clientEvents", function (event) {
+              if (
+                event.className.includes("booked") &&
+                date.isSame(event.start)
+              ) {
+                isBooked = true;
+                return false;
+              }
+            });
+            if (isBooked) {
+              alert("This date is already booked.");
+            }
+          },
+        });
+      });
+
+      // Handle form submission (just an example)
+      document.getElementById("booking-form").addEventListener("submit", function (event) {
+            event.preventDefault();
+            // Basic validation (you should add more robust validation)
+            const guestHouse = document.getElementById("guest-house").value;
+            const checkInDate = new Date(document.getElementById("check-in").value);
+            const checkOutDate = new Date(document.getElementById("check-out").value);
+            const phoneNumber = document.getElementById("phone").value;
+
+            if (!guestHouse) {
+                alert("Please select a Guest House.");
+                return;
+            }
+
+            if (checkOutDate <= checkInDate) {
+                alert("Check-out date must be after check-in date.");
+                return;
+            }
+
+            if (!phoneNumber) {
+                alert("Please enter your phone number.");
+                return;
+            }
+
+            alert("Thank you for your booking request for " + (guestHouse === 'sudhama' ? 'Sudhama Bhavan' : 'Sri Mayapur Chandrodaya Guest House & Event Holder') + "! We will call you shortly to confirm your dates, or you can directly call us at +91 8918520700.");
+            // Here you can add actual form submission logic (AJAX or send to a server)
+
+            const postValue = {
+                guestHouse: guestHouse,
+                name: document.getElementById("name").value,
+                email: document.getElementById("email").value,
+                phone: document.getElementById("phone").value,
+                room: document.getElementById("room").value,
+                checkIn: document.getElementById("check-in").value,
+                checkOut: document.getElementById("check-out").value
+            }
+
+            console.log({
+                postValue
+            });
+
+            // post data 
+
+            fetch('https://backend-iota-snowy-68.vercel.app/api/book', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(postValue)
+            })
+                .then(response => response.json())
+                .then(result => {
+                    console.log('Success:', result);
+                })
+
+
+
+
+            // Optionally clear the form after submission
+            document.getElementById("booking-form").reset();
+        });
+   </script>
+  </body>
+</html>
+

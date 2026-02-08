@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Photo Gallery - Sri Mayapur Chandrodaya Guest House</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Specific styles for the gallery page */
+        .gallery-banner {
+            background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.6)), url('images/gallery_banner.jpg') center/cover no-repeat;
+            height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: #D3D9D4;
+        }
+
+        .gallery-banner h2 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .gallery-section {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 20px;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+        }
+
+        .gallery-item {
+            background-color: #2E3944;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease-in-out, opacity 0.5s ease-in; /* Added opacity transition */
+            opacity: 0; /* Initially hidden */
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.05);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            display: block; /* Prevent extra space below image */
+            transition: transform 0.3s ease-in-out; /* Smooth transition for click animation */
+        }
+
+        .gallery-item img:active {
+            transform: scale(1.1); /* Scale up the image when clicked */
+        }
+
+        /* Optional: Add a lightbox effect */
+        .lightbox {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            overflow: auto; /* Enable scrolling if the image is too large */
+        }
+
+        .lightbox-content {
+            max-width: 95%; /* Increase maximum width */
+            max-height: 95%; /* Increase maximum height */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .lightbox-content img {
+            display: block;
+            max-width: 100%; /* Ensure image doesn't exceed lightbox width */
+            max-height: 100%; /* Ensure image doesn't exceed lightbox height */
+            object-fit: contain; /* Fit the entire image within the bounds */
+        }
+
+        .lightbox.active {
+            display: flex;
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            color: #D3D9D4;
+            font-size: 2rem;
+            cursor: pointer;
+            opacity: 0.7;
+            transition: opacity 0.3s ease;
+        }
+
+        .lightbox-close:hover {
+            opacity: 1;
+        }
+
+        /* Animation for gallery items */
+        .gallery-item.show {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">
+                Sudama Bhavan & Sri Mayapur Chandrodaya Guest House
+            </div>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="secondPage.html">Rooms</a></li>
+                <li><a href="gallary.html">Gallery</a></li>
+                <li><a href="contact.html">Contact</a></li>
+         <li><a href="GuestHousePolicy.html">Policy</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="gallery-banner">
+        <h2>Our Photo Gallery</h2>
+    </section>
+    <h1><div style="text-align: center;">Sudama Bhavan</div></h1>
+    <section class="gallery-section">
+        <div class="gallery-grid">
+            <div class="gallery-item">
+                <img src="images/11.jpg.jpg" alt="Gallery Image 1" onclick="openLightbox('images/11.jpg.jpg')">
+            </div>
+            <div class="gallery-item">
+                <img src="images/12.jpg.jpg" alt="Gallery Image 2" onclick="openLightbox('images/12.jpg.jpg')">
+            </div>
+            <div class="gallery-item">
+                <img src="images/13.jpg.jpg" alt="Gallery Image 3" onclick="openLightbox('images/13.jpg.jpg')">
+            </div>
+            <div class="gallery-item">
+                <img src="images/14.jpg.jpg" alt="Gallery Image 4" onclick="openLightbox('images/14.jpg.jpg')">
+            </div>
+            <div class="gallery-item">
+                <img src="images/15.jpg.jpg" alt="Gallery Image 5" onclick="openLightbox('images/15.jpg.jpg')">
+            </div>
+            <div class="gallery-item">
+                <img src="images/16.jpg.jpg" alt="Gallery Image 6" onclick="openLightbox('images/16.jpg.jpg')">
+            </div>
+            <div class="gallery-item">
+                <img src="images/26.jpg.jpg" alt="Gallery Image 7" onclick="openLightbox('images/26.jpg.jpg')">
+            </div>
+            <div class="gallery-item">
+                <img src="images/18.jpg.jpg" alt="Gallery Image 8" onclick="openLightbox('images/18.jpg.jpg')">
+            </div>
+            <div class="gallery-item">
+                <img src="images/19.jpg.jpg" alt="Gallery Image 9" onclick="openLightbox('images/19.jpg.jpg')">
+            </div>
+            <div class="gallery-item">
+                <img src="images/20.jpg.jpg" alt="Gallery Image 10" onclick="openLightbox('images/20.jpg.jpg')">
+            </div>
+            <div class="gallery-item">
+                <img src="images/21.jpg.jpg" alt="Gallery Image 11" onclick="openLightbox('images/21.jpg.jpg')">
+            </div>
+            <div class="gallery-item">
+                <img src="images/22.jpg.jpg" alt="Gallery Image 12" onclick="openLightbox('images/22.jpg.jpg')">
+            </div>
+            <div class="gallery-item">
+                <img src="images/23.jpg.jpg" alt="Gallery Image 13" onclick="openLightbox('images/23.jpg.jpg')">
+            </div>
+            <div class="gallery-item">
+                <img src="images/24.jpg.jpg" alt="Gallery Image 14" onclick="openLightbox('images/24.jpg.jpg')">
+            </div>
+            <div class="gallery-item">
+                <img src="images/25.jpg.jpg" alt="Gallery Image 15" onclick="openLightbox('images/25.jpg.jpg')">
+            </div>
+            <div class="gallery-item">
+                <img src="images/26.jpg.jpg" alt="Gallery Image 15" onclick="openLightbox('images/26.jpg.jpg')">
+            </div>
+        </div>
+    </section>
+
+
+</section>
+<h1><div style="text-align: center;">Sri Mayapur Chandrodaya Guest House & Event Holder</div></h1>
+<section class="gallery-section">
+    <div class="gallery-grid">
+        <div class="gallery-item">
+            <img src="images/C1.jpeg" alt="Gallery Image 1" onclick="openLightbox('images/C1.JPEG')">
+        </div>
+        <div class="gallery-item">
+            <img src="images/C2.jpeg" alt="Gallery Image 2" onclick="openLightbox('images/C2.JPEG')">
+        </div>
+        <div class="gallery-item">
+            <img src="images/C3.jpeg" alt="Gallery Image 3" onclick="openLightbox('images/C3.JPEG')">
+        </div>
+        <div class="gallery-item">
+            <img src="images/CC2.jpeg" alt="Gallery Image 4" onclick="openLightbox('images/CC2.JPEG')">
+        </div>
+        <div class="gallery-item">
+            <img src="images/C4.jpeg" alt="Gallery Image 5" onclick="openLightbox('images/C4.JPEG')">
+        </div>
+        <div class="gallery-item">
+            <img src="images/C5.jpeg" alt="Gallery Image 6" onclick="openLightbox('images/C5.JPEG')">
+        </div>
+        <div class="gallery-item">
+            <img src="images/C6.jpeg" alt="Gallery Image 7" onclick="openLightbox('images/C6.JPEG')">
+        </div>
+        <div class="gallery-item">
+            <img src="images/C7.jpeg" alt="Gallery Image 8" onclick="openLightbox('images/C7.JPEG')">
+        </div>
+        <div class="gallery-item">
+            <img src="images/C8.jpeg" alt="Gallery Image 9" onclick="openLightbox('images/C8.JPEG')">
+        </div>
+        <div class="gallery-item">
+            <img src="images/C12.jpeg" alt="Gallery Image 10" onclick="openLightbox('images/C12.JPEG')">
+        </div>
+        <div class="gallery-item">
+            <img src="images/C10.jpeg" alt="Gallery Image 11" onclick="openLightbox('images/C10.JPEG')">
+        </div>
+        <div class="gallery-item">
+            <img src="images/C14.jpeg" alt="Gallery Image 12" onclick="openLightbox('images/C14.JPEG')">
+        </div>
+        <div class="gallery-item">
+            <img src="images/C16.jpeg" alt="Gallery Image 13" onclick="openLightbox('images/C16.JPEG')">
+        </div>
+        <div class="gallery-item">
+            <img src="images/C18.jpeg" alt="Gallery Image 14" onclick="openLightbox('images/C18.JPEG')">
+        </div>
+        <div class="gallery-item">
+            <img src="images/C19.jpeg" alt="Gallery Image 15" onclick="openLightbox('images/C19.JPEG')">
+        </div>
+        <div class="gallery-item">
+            <img src="images/C16.jpeg" alt="Gallery Image 15" onclick="openLightbox('images/C16.JPEG')">
+        </div>
+    </div>
+</section>
+
+    <footer>
+     <div>Email- sudhamabhavan@gmail.com</div>
+     <div>108chandrodaya@gmail.com</div>
+     <div>Contact Number-+91 89185-20700 / +91 7812-095121</div>
+     <p>
+       &copy; 2025 Sri Mayapur Chandrodaya Guest House & Event Holder. All
+       rights reserved.
+     </p>
+     <div>
+        <a href="privacy-policy.html" class="link">Privacy Policy</a> 
+        <a href="terms&conditions.html" class="link">Terms & Conditions</a>
+        <a href="GuestHousePolicy.html" class="link">Refund Policy</a>
+     </div>
+     <div class="social-icons">
+       <a href="https://www.facebook.com/profile.php?id=61558748700012" target="_blank">
+           <img src="images/5.png" alt="Facebook" style="width: 30px; height: 30px;"/>
+       </a>
+       <a href="https://instagram.com" target="_blank">
+         <img src="images/6.png" alt="Instagram" style="width: 30px; height: 30px;">
+       </a>
+     </div>
+   </footer>
+
+    <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+        <span class="lightbox-close">&times;</span>
+        <div class="lightbox-content">
+            <img id="lightbox-image" src="" alt="Lightbox Image">
+        </div>
+    </div>
+
+    <script>
+        function openLightbox(imageSrc) {
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImage = document.getElementById('lightbox-image');
+            lightboxImage.src = imageSrc;
+            lightbox.classList.add('active');
+        }
+
+        function closeLightbox() {
+            const lightbox = document.getElementById('lightbox');
+            lightbox.classList.remove('active');
+        }
+
+        // Animation for gallery items on scroll
+        function revealItems() {
+            const galleryItems = document.querySelectorAll('.gallery-item');
+            for (let i = 0; i < galleryItems.length; i++) {
+                const windowHeight = window.innerHeight;
+                const elementTop = galleryItems[i].getBoundingClientRect().top;
+                const elementVisible = 150;
+
+                if (elementTop < windowHeight - elementVisible) {
+                    galleryItems[i].classList.add('show');
+                }
+            }
+        }
+
+        window.addEventListener('scroll', revealItems);
+        revealItems(); // To show items already in the viewport on load
+    </script>
+</body>
+</html>

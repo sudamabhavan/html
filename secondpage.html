@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Rooms - Sri Mayapur Chandrodaya Guest House</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Add any specific styles for the rooms page here */
+        .rooms-banner {
+            background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.6)), url('/images/rooms_banner.jpg') center/cover no-repeat;
+            height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: #D3D9D4;
+        }
+
+        .rooms-banner h2 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .room-details-section {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 20px;
+        }
+
+        .room-category {
+            margin-bottom: 30px;
+            background-color: #2E3944;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .room-category img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+        }
+
+        .room-info {
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .room-info h3 {
+            margin-top: 0;
+            margin-bottom: 0.5rem;
+            font-size: 1.8rem;
+        }
+
+        .room-info p {
+            margin-bottom: 1rem;
+            color: #D3D9D4;
+        }
+
+        .room-info ul {
+            list-style: none;
+            padding: 0;
+            margin-bottom: 1rem;
+            color: #D3D9D4;
+        }
+
+        .room-info ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .room-info .btn-container {
+            display: flex;
+            justify-content: center; /* Align buttons in the center */
+            gap: 10px; /* Add some space between the buttons */
+        }
+
+        .room-info .btn {
+            display: inline-block;
+            background-color: #124E66; /* Deep Teal Button */
+            color: #D3D9D4;
+            padding: 0.8rem 1.5rem;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: background-color 0.3s ease, transform 0.2s ease-in-out; /* Added transform for animation */
+        }
+
+        .room-info .btn:hover {
+            background-color: #2E3944; /* Dark Blue-Gray Hover */
+            transform: scale(1.05); /* Slightly scale up on hover */
+        }
+
+        /* Example image for the banner - replace with an actual image */
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 400px;
+            background: url('/images/rooms_banner.jpg') center/cover no-repeat;
+            z-index: -1;
+            opacity: 0.3; /* Adjust opacity as needed */
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">
+                Sudama Bhavan & Sri Mayapur Chandrodaya Guest House
+            </div>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="secondPage.html">Rooms</a></li>
+                <li><a href="gallary.html">Gallery</a></li>
+                <li><a href="contact.html">Contact</a></li>    
+               <li><a href="GuestHousePolicy.html">Policy</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="rooms-banner">
+        <h2>Our Comfortable Rooms</h2>
+    </section>
+
+    <section class="room-details-section">
+        <h1 style="text-align: center;">Sudama Bhavan</h1>
+        <div class="room-category" id="standard-room">
+            <img src="/images/16.jpg.jpg" alt="Standard Room">
+            <div class="room-info">
+                <h3>Double Bedded Room </h3>
+                <h2>Rs. 1490/-</h2>
+                <p>Our standard rooms offer a comfortable and peaceful stay. Equipped with essential amenities to ensure your convenience.</p>
+                <ul>
+                    <li>Comfortable beds</li>
+                    <li>Attached bathroom</li>
+                    <li>Work desk</li>
+                    <li>Complimentary Wi-Fi</li>
+                    <li>AC/Non AC</li>
+                    <li>24/7 Hot Water</li>
+                    <li>Car & Bike Parking</li>
+                    <li>Drinking water</li>
+                    <li>Everyday Cleaning</li>
+                </ul>
+                <div class="btn-container">
+                    <a href="./Details_SR.html" class="btn">Details</a>
+                    <a href="bookNow.html" class="btn">Book Now</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="room-category" id="deluxe-suite">
+            <img src="/images/12.jpg.jpg" alt="Deluxe Suite">
+            <div class="room-info">
+                <h3>Deluxe Suite</h3>
+                <h2>Rs. 2500/-</h2>
+                <p>Experience enhanced comfort in our deluxe suites. Featuring more space and additional amenities for a luxurious stay.</p>
+                <ul>
+                    <li>Comfortable beds</li>
+                    <li>Attached bathroom</li>
+                    <li>Work desk</li>
+                    <li>Complimentary Wi-Fi</li>
+                    <li>AC/Non AC</li>
+                    <li>24/7 Hot Water</li>
+                    <li>Car & Bike Parking</li>
+                    <li>Drinking water</li>
+                    <li>Everyday Cleaning</li>
+                </ul>
+                <div class="btn-container">
+                    <a href="./Details_DS.html" class="btn">Details</a>
+                    <a href="bookNow.html" class="btn">Book Now</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="room-category" id="family-room">
+            <img src="/images/24.jpg.jpg" alt="Family Room">
+            <div class="room-info">
+                <h3>Family Room</h3>
+                <h2>Rs. 1890/-</h2>
+                <p>Ideal for families, our spacious family rooms provide ample space for everyone to relax and enjoy their time together.</p>
+                <ul>
+                    <li>Comfortable beds</li>
+                    <li>Attached bathroom</li>
+                    <li>Work desk</li>
+                    <li>Complimentary Wi-Fi</li>
+                    <li>AC/Non AC</li>
+                    <li>24/7 Hot Water</li>
+                    <li>Car & Bike Parking</li>
+                    <li>Drinking water</li>
+                    <li>Everyday Cleaning</li>
+                </ul>
+                <div class="btn-container">
+                    <a href="./Details_FR.html" class="btn">Details</a>
+                    <a href="/bookNow.html" class="btn">Book Now</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="room-details-section">
+        <h1 style="text-align: center;">Sri Mayapur Chandrodaya Guest House & Event Holder</h1>
+        <div class="room-category" id="standard-room-smch">
+            <img src="/images/C23.jpeg" alt="Standard Room">
+            <div class="room-info">
+                <h3>Double Bedded Room</h3>
+                <h2>Rs. 1490/-</h2>
+                <p>Our standard rooms offer a comfortable and peaceful stay. Equipped with essential amenities to ensure your convenience.</p>
+                <ul>
+                    <li>24/7 Electricity Backup</li>
+                    <li>RO Purified Drinking Water</li>
+                    <li>Refrigerator Access</li>
+                    <li>TV in Reception and on All Floors</li>
+                    <li>Comfortable Beds</li>
+                    <li>Work Desk in Every Room</li>
+                    <li>Complimentary Wi-Fi</li>
+                    <li>Air-Conditioned / Non-AC Rooms</li>
+                    <li>24/7 Hot Water Supply</li>
+                    <li>Car & Bike Parking Facility</li>
+                    <li>Kitchen Facility Available</li>
+                    <li>Washing Machine Access</li>
+                    <li>Daily Cleaning Service</li>
+                    
+                </ul>
+                <div class="btn-container">
+                    <a href="./Details_SR.html" class="btn">Details</a>
+                    <a href="/bookNow.html" class="btn">Book Now</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="room-category" id="deluxe-suite-smch">
+            <img src="/images/C24.jpeg" alt="Deluxe Suite">
+            <div class="room-info">
+                <h3>Deluxe Suite</h3>
+                <h2>Rs. 2500/-</h2>
+                <p>Experience enhanced comfort in our deluxe suites. Featuring more space and additional amenities for a luxurious stay.</p>
+                <ul>
+                    <li>24/7 Electricity Backup</li>
+                    <li>RO Purified Drinking Water</li>
+                    <li>Refrigerator Access</li>
+                    <li>TV in Reception and on All Floors</li>
+                    <li>Comfortable Beds</li>
+                    <li>Work Desk in Every Room</li>
+                    <li>Complimentary Wi-Fi</li>
+                    <li>Air-Conditioned / Non-AC Rooms</li>
+                    <li>24/7 Hot Water Supply</li>
+                    <li>Car & Bike Parking Facility</li>
+                    <li>Kitchen Facility Available</li>
+                    <li>Washing Machine Access</li>
+                    <li>Daily Cleaning Service</li>
+                    
+                </ul>
+                <div class="btn-container">
+                    <a href="./Details_DS.html" class="btn">Details</a>
+                    <a href="./bookNow.html" class="btn">Book Now</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="room-category" id="family-room-smch">
+            <img src="/images/C25.jpeg" alt="Family Room">
+            <div class="room-info">
+                <h3>Family Room</h3>
+                <h2>Rs. 1890/-</h2>
+                <p>Ideal for families, our spacious family rooms provide ample space for everyone to relax and enjoy their time together.</p>
+                <ul>
+                    <li>24/7 Electricity Backup</li>
+                    <li>RO Purified Drinking Water</li>
+                    <li>Refrigerator Access</li>
+                    <li>TV in Reception and on All Floors</li>
+                    <li>Comfortable Beds</li>
+                    <li>Work Desk in Every Room</li>
+                    <li>Complimentary Wi-Fi</li>
+                    <li>Air-Conditioned / Non-AC Rooms</li>
+                    <li>24/7 Hot Water Supply</li>
+                    <li>Car & Bike Parking Facility</li>
+                    <li>Kitchen Facility Available</li>
+                    <li>Washing Machine Access</li>
+                    <li>Daily Cleaning Service</li>
+                    
+                </ul>
+                <div class="btn-container">
+                    <a href="./Details_FR.html" class="btn">Details</a>
+                    <a href="/bookNow.html" class="btn">Book Now</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+   <footer>
+     <div>Email- sudhamabhavan@gmail.com</div>
+     <div>108chandrodaya@gmail.com</div>
+     <div>Contact Number-+91 89185-20700 / +91 7812-095121</div>
+     <p>
+       &copy; 2025 Sri Mayapur Chandrodaya Guest House & Event Holder. All
+       rights reserved.
+     </p>
+     <div>
+        <a href="privacy-policy.html" class="link">Privacy Policy</a> 
+        <a href="terms&conditions.html" class="link">Terms & Conditions</a>
+        <a href="GuestHousePolicy.html" class="link">Refund Policy</a>
+     </div>
+     <div class="social-icons">
+       <a href="https://www.facebook.com/profile.php?id=61558748700012" target="_blank">
+           <img src="images/5.png" alt="Facebook" style="width: 30px; height: 30px;"/>
+       </a>
+       <a href="https://instagram.com" target="_blank">
+         <img src="images/6.png" alt="Instagram" style="width: 30px; height: 30px;">
+       </a>
+     </div>
+   </footer>
+</body>
+</html>

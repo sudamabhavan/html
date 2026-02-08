@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+ <html lang="en">
+ <head>
+   <meta charset="UTF-8" />
+   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+   <title>Sudama Bhavan & Sri Mayapur Chandrodaya Guest House | Mayapur Accommodation</title>
+
+   <meta name="keywords" content="...">
+   <meta name="description" content="...">
+   <meta name="author" content="Sudama Bhavan & Sri Mayapur Chandrodaya Guest House" />
+   <meta name="robots" content="index, follow" />
+   <meta name="keywords" content="..." />
+
+   <meta property="og:title" content="..." />
+   <meta property="og:description" content="..." />
+   <meta property="og:type" content="website" />
+   <meta property="og:url" content="https://www.your-guesthouse-website.com/" />
+   <meta property="og:image" content="https://www.your-guesthouse-website.com/images/hero.jpg" />
+   <meta property="og:site_name" content="Sudama Bhavan & Sri Mayapur Chandrodaya Guest House" />
+
+   <meta name="twitter:card" content="summary_large_image" /> <meta name="twitter:title" content="..." />
+   <meta name="twitter:description" content="..." />
+   <meta name="twitter:image" content="https://www.your-guesthouse-website.com/images/hero.jpg" />
+   <link rel="stylesheet" href="style.css" />
+   <style>
+       /* Slider background styles */
+       .hero {
+           position: relative; /* To allow absolute positioning of the slider */
+           overflow: hidden; /* Clip any content outside the hero area */
+       }
+
+       .hero-slider {
+           position: absolute;
+           top: 0;
+           left: 0;
+           width: 100%;
+           height: 100%;
+           z-index: -1; /* Place the slider behind the content */
+           display: flex;
+           transition: transform 0.8s ease-in-out;
+       }
+
+       .hero-slide {
+           min-width: 100%;
+           height: 100%;
+       }
+
+       .hero-slide img {
+           width: 100%;
+           height: 100%;
+           object-fit: cover; /* Ensure images cover the entire area */
+       }
+
+       .hero-content {
+           position: relative; /* To ensure it's above the slider */
+           text-align: center; /* Keep your existing content styling */
+           /* Add any other styles for your text content here */
+       }
+
+       .slider-dots {
+           position: absolute;
+           bottom: 20px;
+           left: 50%;
+           transform: translateX(-50%);
+           display: flex;
+           gap: 10px;
+           z-index: 1; /* Ensure dots are above the slider */
+       }
+
+       .slider-dots .dot {
+           width: 15px;
+           height: 15px;
+           border-radius: 50%;
+           background-color: rgba(0, 0, 0, 0.5);
+           cursor: pointer;
+           border: 2px solid transparent;
+           transition: background-color 0.3s ease;
+       }
+
+       .slider-dots .dot.active {
+           background-color: white;
+           border-color: black;
+       }
+   </style>
+ </head>
+
+ <body>
+   <header>
+     <nav>
+       <div class="logo">
+         Sudama Bhavan & Sri Mayapur Chandrodaya Guest House
+       </div>
+       <ul>
+         <li><a href="index.html">Home</a></li>
+         <li><a href="secondPage.html">Rooms</a></li>
+         <li><a href="gallary.html">Gallery</a></li>
+         <li><a href="contact.html">Contact</a></li>
+         <li><a href="GuestHousePolicy.html">Policy</a></li>
+       </ul>
+     </nav>
+   </header>
+
+
+   <section id="home" class="hero">
+       <div class="hero-slider">
+           <div class="hero-slide"><img src="images/22.jpg.jpg" alt="Slide 1"></div>
+           <div class="hero-slide"><img src="images/27.jpg.jpg" alt="Slide 2"></div>
+           <div class="hero-slide"><img src="images/24.jpg.jpg" alt="Slide 3"></div>
+       </div>
+       <div class="slider-dots">
+           <span class="dot active" onclick="currentSlide(0)"></span>
+           <span class="dot" onclick="currentSlide(1)"></span>
+           <span class="dot" onclick="currentSlide(2)"></span>
+       </div>
+     <div class="hero-content">
+       <h1>Welcome to</h1>
+       <h2>Sudama Bhavan &</h2>
+       <h2>Sri Mayapur Chandrodaya Guest House & Event Holder</h2>
+       <p>Experience comfort and tranquility in our beautiful guest house.</p>
+       <a href="./bookNow.html" class="btn">Book Now</a>
+     </div>
+   </section>
+
+   <section id="rooms" class="rooms">
+     <h1>Our Rooms</h1>
+     <h2>Sudama Bhavan</h2>
+     <div class="room-grid">
+       <div class="room">
+         <a href="secondPage.html#standard-room" style="text-decoration: none; color: inherit;">
+           <img src="images/20.jpg.jpg" alt="Standard Room" />
+           <h3>Standard Room</h3>
+           <p>Cozy and comfortable room with all essentials. Room for 3 Persons</p>
+         </a>
+       </div>
+       <div class="room">
+         <a href="secondPage.html#deluxe-suite" style="text-decoration: none; color: inherit;">
+           <img src="images/27.jpg.jpg" alt="Deluxe Suite" />
+           <h3>Deluxe Suite</h3>
+           <p>Spacious suite with a beautiful view. Room for 4 Persons</p>
+         </a>
+       </div>
+       <div class="room">
+         <a href="secondPage.html#family-room" style="text-decoration: none; color: inherit;">
+           <img src="images/24.jpg.jpg" alt="Family Room" />
+           <h3>Family Room</h3>
+           <p>Perfect for families, with ample space. Room for 4 Persons with Balcony</p>
+         </a>
+       </div>
+     </div>
+   </section>
+
+   <section class="rooms">
+     <h2>Sri Mayapur Chandrodaya Guest House & Event Holder</h2>
+     <div class="room-grid">
+       <div class="room">
+         <a href="secondPage.html#standard-room" style="text-decoration: none; color: inherit;">
+           <img src="images/C23.jpeg" alt="Standard Room" />
+           <h3>Standard Room</h3>
+           <p>Cozy and comfortable room with all essentials. Room for 3 Persons</p>
+         </a>
+       </div>
+       <div class="room">
+         <a href="secondPage.html#deluxe-suite" style="text-decoration: none; color: inherit;">
+           <img src="images/C24.jpeg" alt="Deluxe Suite" />
+           <h3>Deluxe Suite</h3>
+           <p>Spacious suite with a beautiful view. Room for 4 Persons</p>
+         </a>
+       </div>
+       <div class="room">
+         <a href="secondPage.html#family-room" style="text-decoration: none; color: inherit;">
+           <img src="images/C25.jpeg" alt="Family Room" />
+           <h3>Family Room</h3>
+           <p>Perfect for families, with ample space. Room for 4 Persons with Balcony</p>
+         </a>
+       </div>
+     </div>
+   </section>
+
+   <section id="testimonials" class="testimonials">
+     <h2>What Our Guests Say</h2>
+     <div class="testimonial-container">
+       <div class="testimonial-card">
+         <p>"Absolutely wonderful stay! The staff was incredibly friendly and the room was spotless. Mayapur is truly a spiritual haven, and this guest house made it even more special."</p>
+         <div class="reviewer-info">
+           <span class="stars">★★★★★</span>
+           <p class="reviewer-name">- Priya S., Mumbai</p>
+         </div>
+       </div>
+
+       <div class="testimonial-card">
+         <p>"A peaceful and comfortable experience. The proximity to the temple is a huge plus. Highly recommend for anyone visiting Mayapur."</p>
+         <div class="reviewer-info">
+           <span class="stars">★★★★★</span>
+           <p class="reviewer-name">- David R., USA</p>
+         </div>
+       </div>
+
+       <div class="testimonial-card">
+         <p>"Our family room was spacious and clean, perfect for our trip. We enjoyed the serene atmosphere and the delicious prasadam. Will definitely be back!"</p>
+         <div class="reviewer-info">
+           <span class="stars">★★★★★</span>
+           <p class="reviewer-name">- Gupta Family, Kolkata</p>
+         </div>
+       </div>
+  
+       </div>
+     <a href="gallary.html" class="btn">View More Photos</a> </section>
+   <section id="gallery" class="gallery">
+     </section>
+
+   <seccontact-formtion id="gallery" class="gallery">
+     <h2>Photo Gallery</h2>
+     <div class="image-grid">
+       <img src="images/20.jpg.jpg" alt="Gallery 1" class="imgRe" />
+       <img src="images/26.jpg.jpg" alt="Gallery 2" class="imgRe" />
+       <img src="images/25.jpg.jpg" alt="Gallery 3" class="imgRe" />
+     </div>
+   </section>
+
+   <section id="contact" class="contact">
+    <h2>Contact Us</h2>
+    <form id="contact-form">
+      <input type="text" id="name" placeholder="Your Name" required />
+      <input type="email" id="email" placeholder="Your Email" optional />
+      <input type="tel" id="phone" placeholder="Your Phone Number" required />
+      <textarea id="message" placeholder="Your Message" required></textarea>
+      <button type="submit">Send Message</button>
+    </form>
+
+    <script>
+      document
+        .getElementById("contact-form")
+        .addEventListener("submit", function (event) {
+          event.preventDefault();
+          alert("Thank you for contacting us. You can call us directly at +91 8918520700 to confirm your booking.");
+        });
+    </script>
+  </section>
+
+   <footer>
+     <div>Email- sudhamabhavan@gmail.com</div>
+     <div>108chandrodaya@gmail.com</div>
+     <div>Contact Number-+91 89185-20700 / +91 7812-095121</div>
+     <p>
+       &copy; 2025 Sri Mayapur Chandrodaya Guest House & Event Holder. All
+       rights reserved.
+     </p>
+     <div>
+        <a href="privacy-policy.html" class="link">Privacy Policy</a> 
+        <a href="terms&conditions.html" class="link">Terms & Conditions</a>
+        <a href="GuestHousePolicy.html" class="link">Refund Policy</a>
+     </div>
+     <div class="social-icons">
+       <a href="https://www.facebook.com/profile.php?id=61558748700012" target="_blank">
+           <img src="images/5.png" alt="Facebook" style="width: 30px; height: 30px;"/>
+       </a>
+       <a href="https://instagram.com" target="_blank">
+         <img src="images/6.png" alt="Instagram" style="width: 30px; height: 30px;">
+       </a>
+     </div>
+   </footer>
+
+   <script src="script.js"></script>
+
+   <div class="chat-container">
+      <div id="chat-history"></div>
+      <div class="chat-input-area">
+        <input type="text" id="chat-input" placeholder="Ask jKarunavati..." />
+        <button id="send-button">Send</button>
+      </div>
+   </div>
+
+   <script>
+   document.querySelectorAll("nav a").forEach((anchor) => {
+     anchor.addEventListener("click", function (e) {
+       if (this.getAttribute("href").startsWith("#")) {
+            e.preventDefault();
+            const targetElement = document.querySelector(this.getAttribute("href"));
+            if (targetElement) {
+                targetElement.scrollIntoView({
+                    behavior: "smooth",
+                });
+            }
+       }
+     });
+   });
+
+   const heroSlider = document.querySelector('.hero-slider');
+   const heroSlides = document.querySelectorAll('.hero-slide');
+   const sliderDots = document.querySelector('.slider-dots');
+   let currentIndex = 0;
+   let intervalId;
+   const slideIntervalTime = 3000;
+
+   function goToSlide(index) {
+       if (index >= heroSlides.length) {
+           currentIndex = 0;
+       } else if (index < 0) {
+           currentIndex = heroSlides.length - 1;
+       } else {
+           currentIndex = index;
+       }
+       heroSlider.style.transform = `translateX(${-currentIndex * 100}%)`;
+       updateDots();
+   }
+
+   function nextSlide() {
+       goToSlide(currentIndex + 1);
+   }
+
+   function currentSlide(index) {
+       goToSlide(index);
+       resetInterval();
+   }
+
+   function updateDots() {
+       const dots = document.querySelectorAll('.slider-dots .dot');
+       dots.forEach((dot, i) => {
+           dot.classList.toggle('active', i === currentIndex);
+       });
+   }
+
+   function startInterval() {
+       intervalId = setInterval(nextSlide, slideIntervalTime);
+   }
+
+   function resetInterval() {
+       clearInterval(intervalId);
+       startInterval();
+   }
+
+   // Initialize slider
+   goToSlide(0);
+   startInterval();
+   </script>
+ </body>
+ </html>
+
+
+

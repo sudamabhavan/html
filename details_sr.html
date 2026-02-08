@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Standard Room Details - Sri Mayapur Chandrodaya Guest House</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Add specific styles for the room details page here */
+        .details-banner {
+            background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.6)), url('images/rooms_banner.jpg') center/cover no-repeat;
+            height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: #D3D9D4;
+        }
+
+        .details-banner h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .room-details-content {
+            max-width: 800px;
+            margin: 2rem auto;
+            padding: 20px;
+            background-color: #f4f4f4; /* Keeping the content background */
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .room-details-content h2,
+        .room-details-content h3 {
+            color: #124E66;
+            margin-top: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .room-details-content p {
+            margin-bottom: 1rem;
+        }
+
+        .room-details-content ul {
+            list-style: disc;
+            margin-left: 20px;
+            margin-bottom: 1rem;
+        }
+
+        .room-details-content li {
+            margin-bottom: 0.5rem;
+        }
+
+        /* Style for the photo gallery */
+        .room-photos {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 10px;
+            margin-top: 20px;
+            margin-bottom: 20px;
+        }
+
+        .room-photos img {
+            width: 100%;
+            height: auto;
+            border-radius: 4px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        .room-photos img:hover {
+            opacity: 0.9;
+        }
+
+        /* Optional: Style for a larger image preview on click */
+        .image-preview-container {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .image-preview-container.show {
+            display: flex;
+        }
+
+        .image-preview {
+            max-width: 90%;
+            max-height: 90%;
+        }
+
+        .close-preview {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            color: #fff;
+            font-size: 2rem;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">
+                Sudama Bhavan & Sri Mayapur Chandrodaya Guest House
+            </div>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="secondPage.html">Rooms</a></li>
+                <li><a href="gallary.html">Gallery</a></li>
+                <li><a href="contact.html">Contact</a></li>
+         <li><a href="GuestHousePolicy.html">Policy</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="details-banner">
+        <h2>Double Bedded Room Details</h2> 
+    </section>
+
+    <section class="room-details-content">
+        <h2>🏠 Our Standard Room in Sri Dham Mayapur – Your Comfortable Home Away From Home!</h2>
+        <p>Welcome to our guest house in the heart of Sri Dham Mayapur, where your comfort and convenience are our top priority. Experience a peaceful and rejuvenating stay in accommodations designed to make you feel right at home every day of your visit to the Dham.</p>
+
+        <h3>🌟 Standard Room Features:</h3>
+        <ul>
+            <li><strong>High-Speed Wi-Fi:</strong> Stay seamlessly connected with reliable internet access in your room.</li>
+            <li><strong>Air Conditioning (AC):</strong> Escape the heat and unwind in cool, comfortable surroundings.</li>
+            <li><strong>24/7 Hot Water:</strong> Enjoy a refreshing bath anytime with our readily available hot water.</li>
+            <li><strong>Work Desk:</strong> A dedicated space perfect for business needs or quiet study.</li>
+            <li><strong>Comfortable Furnishings:</strong> Featuring a cozy bed, fresh linens, and essential furniture for a pleasant stay.</li>
+            <li><strong>Complimentary Drinking Water:</strong> Stay refreshed with readily available drinking water.</li>
+            <li><strong>Everyday Cleaning:</strong> Enjoy a clean and tidy space with our daily cleaning service.</li>
+            <li><strong>Car and Bike Parking:</strong> Convenient on-site parking facilities are available for both cars and bikes.</li>
+        </ul>
+
+        <p>Our standard rooms are meticulously maintained, offering a serene and calm environment with essential modern amenities at affordable rates. Whether you're a solo traveler, part of a family, or visiting with a group, we strive to make your stay in Mayapur comfortable and memorable.</p>
+    </section>
+
+    <footer>
+     <div>Email- sudhamabhavan@gmail.com</div>
+     <div>108chandrodaya@gmail.com</div>
+     <div>Contact Number-+91 89185-20700 / +91 7812-095121</div>
+     <p>
+       &copy; 2025 Sri Mayapur Chandrodaya Guest House & Event Holder. All
+       rights reserved.
+     </p>
+     <div>
+        <a href="privacy-policy.html" class="link">Privacy Policy</a> 
+        <a href="terms&conditions.html" class="link">Terms & Conditions</a>
+        <a href="GuestHousePolicy.html" class="link">Refund Policy</a>
+     </div>
+     <div class="social-icons">
+       <a href="https://www.facebook.com/profile.php?id=61558748700012" target="_blank">
+           <img src="images/5.png" alt="Facebook" style="width: 30px; height: 30px;"/>
+       </a>
+       <a href="https://instagram.com" target="_blank">
+         <img src="images/6.png" alt="Instagram" style="width: 30px; height: 30px;">
+       </a>
+     </div>
+   </footer>
+
+    <div id="imagePreviewContainer" class="image-preview-container" onclick="hidePreview()">
+        <span class="close-preview">&times;</span>
+        <img id="previewImage" class="image-preview" src="" alt="Image Preview">
+    </div>
+
+    <script>
+        function showPreview(imageSrc) {
+            const previewContainer = document.getElementById('imagePreviewContainer');
+            const previewImage = document.getElementById('previewImage');
+            previewImage.src = imageSrc;
+            previewContainer.classList.add('show');
+        }
+
+        function hidePreview() {
+            const previewContainer = document.getElementById('imagePreviewContainer');
+            previewContainer.classList.remove('show');
+        }
+    </script>
+</body>
+</html>
